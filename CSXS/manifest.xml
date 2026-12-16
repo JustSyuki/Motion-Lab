@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.motionlab.studio" ExtensionBundleVersion="0.1.0" ExtensionBundleName="MotionLab Studio">
+  <ExtensionList><Extension Id="com.motionlab.studio.panel" Version="0.1.0"/></ExtensionList>
+  <ExecutionEnvironment>
+    <HostList><Host Name="AEFT" Version="[22.0,99.9]"/></HostList>
+    <LocaleList><Locale Code="All"/></LocaleList>
+    <RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="11.0"/></RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList><Extension Id="com.motionlab.studio.panel"><DispatchInfo>
+    <Resources><MainPath>./motionlab-panel-0.1.15.html</MainPath><ScriptPath>./host-0.1.15.jsx</ScriptPath></Resources>
+    <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle>
+    <UI><Type>Panel</Type><Menu>MotionLab Studio</Menu><Geometry><Size><Width>600</Width><Height>640</Height></Size><MinSize><Width>420</Width><Height>430</Height></MinSize></Geometry></UI>
+  </DispatchInfo></Extension></DispatchInfoList>
+</ExtensionManifest>

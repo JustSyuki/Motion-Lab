@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>MotionLab — Diagnostic</title></head>
+<body style="background:#252528;color:#fff;font:14px sans-serif;padding:18px">
+<h1 style="font-size:20px">MotionLab — Diagnostic</h1>
+<p>HTML : chargé.</p>
+<p id="js">JavaScript : pas encore exécuté.</p>
+<p id="bridge" role="status">After Effects : pas encore testé.</p>
+<p><a href="./motionlab-panel-0.1.11.html" style="color:#9bcaff">Ouvrir MotionLab 0.1.11</a></p>
+<p style="color:#c6c6ca">Le lien ouvre la version anglaise dans ce panneau, sans modifier la composition. Si la page reste noire, ferme et rouvre MotionLab Studio pour revenir au diagnostic.</p>
+<script>
+(function () {
+  document.getElementById('js').textContent = 'JavaScript : actif.';
+  var status = document.getElementById('bridge');
+  var api = window.__adobe_cep__;
+  if (!api || typeof api.evalScript !== 'function') {
+    status.textContent = 'After Effects : pont CEP absent (normal dans un navigateur).';
+    return;
+  }
+  status.textContent = 'After Effects : test du pont en cours…';
+  var phase = 0;
+  var timer = setTimeout(function () {
+    status.textContent = phase === 0 ? 'After Effects : le pont CEP ne répond pas.' : 'After Effects : pont OK, pas de réponse au test de host.jsx.';
+  }, 4000);
+  try {
+    api.evalScript('"MOTIONLAB_PING_OK"', function (ping) {
+      if (ping !== 'MOTIONLAB_PING_OK') {
+        clearTimeout(timer);
+        status.textContent = 'After Effects : test du pont échoué (' + String(ping) + ').';
+        return;
+      }
+      phase = 1;
+      api.evalScript('typeof $.global.MotionLabCEP', function (result) {
+        clearTimeout(timer);
+        status.textContent = 'After Effects : pont OK ; host.jsx : ' + (result === 'object' ? 'chargé.' : 'non confirmé (' + String(result) + ').');
+      });
+    });
+  } catch (e) {
+    clearTimeout(timer);
+    status.textContent = 'After Effects : erreur du pont (' + e.message + ').';
+  }
+}());
+</script></body></html>
